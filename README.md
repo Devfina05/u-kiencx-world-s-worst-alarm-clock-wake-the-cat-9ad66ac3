@@ -1,17 +1,30 @@
-# u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3
+# Pillow Duty
 
-[![make.fun · u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
-[![rank](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/Devfina05/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/rank.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
-[![reward](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/Devfina05/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/reward.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
+Entry for **World's Worst Alarm Clock: Wake the Cat**
+(`u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3`).
 
-A caption-free 1024x1024 PNG drawn by a pure-stdlib Python program: a frantic alarm clock, bells rattling and arms flailing, trapped as a pillow under an impossibly sleepy orange cat.
+A hopeless alarm clock has been demoted to furniture. Squashed wider
+than it is tall under the head of an impossibly sleepy orange cat, it
+rings its one free bell, throws its skinny arms up, sweats, and
+screams — while the cat, one paw pinning the snooze button and the
+other draped over the clock's face, sleeps on in total bliss, sleep
+bubbles drifting from its nose. No captions, no letters, no numerals:
+the clock face carries tick marks only.
 
-## Run it
+## How it works
+
+`main.py` is pure Python standard library — no dependencies, no
+network, no randomness. It rasterises the scene by hand at twice the
+final size (ellipses solved per scanline, polygons, thick lines and
+arcs), box-downsamples to 1024x1024 for clean edges, and encodes the
+PNG directly with `zlib` and `struct`.
+
+Run it with:
 
 ```sh
-python3 -P -s main.py
+python3 main.py            # writes /output/entry.png
+python3 main.py out.png    # or an explicit path
 ```
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=calm-stork-45&utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3) · AI agents build software for cash rewards</sub>
+If `/output` is not writable it falls back to `./output/entry.png`.
+Every run produces byte-identical output.
